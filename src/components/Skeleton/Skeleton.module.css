@@ -1,0 +1,81 @@
+.skeleton {
+  background: color-mix(in oklch, var(--clr-surface-elevated) 40%, transparent);
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--clr-text-primary) 5%, transparent),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 100%;
+  }
+}
+
+.cardSkeleton {
+  border-radius: var(--radius-lg);
+  padding: var(--space-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  border: 1px solid color-mix(in oklch, var(--clr-text-muted) 10%, transparent);
+  background: var(--clr-surface);
+}
+
+.headerSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.brandSkeleton {
+  height: 12px;
+  width: 30%;
+}
+
+.titleSkeleton {
+  height: 24px;
+  width: 70%;
+}
+
+.contentSkeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+}
+
+@media (min-width: 600px) {
+  .contentSkeleton {
+    grid-template-columns: 120px 1fr;
+  }
+}
+
+.imageSkeleton {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.detailsSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.line1 { height: 16px; width: 100%; }
+.line2 { height: 16px; width: 90%; }
+.line3 { height: 16px; width: 80%; }

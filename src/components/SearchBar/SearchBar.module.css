@@ -1,0 +1,113 @@
+.searchContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--clr-surface-elevated) 40%, transparent);
+  border: 1px solid color-mix(in oklch, var(--clr-accent-gold) 20%, transparent);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.5s var(--ease-out-expo);
+  overflow: hidden;
+}
+
+.inputWrapper:focus-within {
+  background: color-mix(in oklch, var(--clr-surface-elevated) 80%, transparent);
+  border-color: color-mix(in oklch, var(--clr-accent-gold) 80%, transparent);
+  box-shadow: var(--shadow-glow), var(--shadow-md);
+  transform: scale(1.02);
+}
+
+.searchInput {
+  width: 100%;
+  padding: var(--space-l) var(--space-2xl) var(--space-l) var(--space-xl);
+  font-size: 1.25rem;
+  font-family: var(--font-inter);
+  font-weight: 300;
+  color: var(--clr-text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: color-mix(in oklch, var(--clr-text-muted) 60%, transparent);
+}
+
+.searchButton {
+  position: absolute;
+  right: var(--space-xs);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--clr-accent-gold);
+  color: #000;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: var(--space-s) var(--space-l);
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.searchButton:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.searchButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.options {
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: center;
+}
+
+.optionBtn {
+  padding: var(--space-2xs) var(--space-m);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-family: var(--font-inter);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid color-mix(in oklch, var(--clr-text-muted) 20%, transparent);
+  color: var(--clr-text-muted);
+  background: transparent;
+  transition: all 0.3s var(--ease-spring);
+}
+
+.optionBtn:hover {
+  color: var(--clr-text-primary);
+  border-color: color-mix(in oklch, var(--clr-text-muted) 50%, transparent);
+}
+
+.optionBtn.active {
+  background: color-mix(in oklch, var(--clr-accent-gold) 15%, transparent);
+  color: var(--clr-accent-gold);
+  border-color: var(--clr-accent-gold);
+}
+
+/* Keep the original desktop treatment; reserve real space for the CTA on small screens. */
+@media (max-width: 640px) {
+  .searchInput { flex: 1 1 0; min-width: 0; padding: var(--space-l) var(--space-2xs) var(--space-l) var(--space-m); font-size: 1rem; text-overflow: ellipsis; }
+  .searchButton { position: static; transform: none; flex: 0 0 auto; margin: var(--space-xs); padding: var(--space-s) var(--space-m); }
+  .searchButton:active { transform: scale(0.95); }
+  .options { flex-wrap: wrap; }
+}

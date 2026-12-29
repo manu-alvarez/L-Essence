@@ -1,0 +1,15 @@
+/node_modules/
+/.next/
+/out/
+/coverage/
+*.tsbuildinfo
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+*.log
+.DS_Store
