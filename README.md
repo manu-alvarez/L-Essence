@@ -50,3 +50,5 @@ No abrir el puerto Node a Internet. Usar el proceso gestionado existente (o syst
 ## Licencias
 
 Fuentes Inter y Playfair Display: OFL incluidas. Bundle ZXing Browser: licencia incluida en `public/vendor`. No se agregaron nuevas pistas musicales ni servicios de pago.
+
+Consulta también [despliegue Linux y continuidad de servicio](docs/deployment-linux.md).
